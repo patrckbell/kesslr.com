@@ -1,15 +1,236 @@
 <!doctype html>
 <html lang="en-AU">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="The full Kronus website is coming soon. Explore open roles in Melbourne, Australia." />
-    <link rel="icon" href="%BASE_URL%assets/kronus-icon.svg" type="image/svg+xml" />
-    <title>Kronus</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kronus automates the production and verification of critical software from engineering intent.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/kronus-favicon.png" type="image/png" sizes="64x64">
+  <link rel="preload" href="assets/fonts/season-mix-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="home.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="reticle.js" defer></script>
+  <title>Kronus</title>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand brand-mark" href="/" aria-label="Kronus home">
+        <img src="assets/kronus-icon.svg" width="1094" height="744" alt="">
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-technology" href="#technology">/technology</a>
+        <a href="thesis/">/about</a>
+        <a href="careers/">/careers</a>
+        <a class="nav-contact" href="mailto:info@kronus.io" data-contact aria-haspopup="dialog" aria-controls="contact-dialog">
+          <span class="nav-contact-label">/contact<span class="nav-contact-arrow" aria-hidden="true"> →</span></span>
+          <span class="nav-contact-label nav-contact-wipe" aria-hidden="true">/contact<span class="nav-contact-arrow"> →</span></span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="frame">
+    <section class="hero full-rule" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" data-pixel-reveal><span>Build, verify, and</span> <span>execute safety-critical</span> <span>software.</span></h1>
+        <p>From engineering intent to verified code,<br> for hardware systems that can’t afford to fail.</p>
+        <a class="hero-cta" href="thesis/">
+          <span class="hero-cta-label">Read the Thesis <span aria-hidden="true">↗</span></span>
+          <span class="hero-cta-label hero-cta-wipe" aria-hidden="true">Read the Thesis <span>↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="technology" class="technology full-rule" aria-labelledby="technology-title">
+      <h2 id="technology-title" class="technology-title inset">Our software</h2>
+      <div class="product-grid">
+        <article id="teleology" class="product" aria-labelledby="teleology-title">
+          <h3 id="teleology-title" data-type-on-view>Teleology</h3>
+          <div class="product-graphic"></div>
+          <p class="product-description">A Teleology is the shared engineering model at the heart of Kronus. It defines what must be true of a system and links that intent to requirements, implementation, and verification evidence.</p>
+        </article>
+
+        <article id="studio" class="product" aria-labelledby="studio-title">
+          <h3 id="studio-title" data-type-on-view>Studio</h3>
+          <div class="product-graphic"></div>
+          <p class="product-description">Studio is the workspace where engineers and AI use the Teleology to build and verify software. Teams can refine requirements, implement changes, and see what needs to be verified again as the system evolves.</p>
+        </article>
+
+        <article id="execute" class="product" aria-labelledby="execute-title">
+          <h3 id="execute-title" data-type-on-view>Execute</h3>
+          <div class="product-graphic"></div>
+          <p class="product-description">Execute extends assurance to runtime on FPGA platforms. It gives critical software a predictable, deterministic execution environment on the target hardware.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="thesis" class="thesis full-rule" aria-labelledby="thesis-title">
+      <div class="editorial-copy inset">
+        <div class="thesis-copy">
+          <h2 id="thesis-title">The economics of engineering are changing.</h2>
+          <div class="editorial-detail">
+            <p>Software is responsible for an ever-growing share of how the physical world behaves. Our ability to produce it is accelerating, but our ability to establish its correctness has not kept pace.</p>
+            <p>As the cost of writing software approaches zero, the bottleneck in engineering shifts from implementation to specification and assurance.</p>
+            <p>Kronus is building a new foundation for engineering, where system intent governs how software is built, verified, and executed.</p>
+          </div>
+        </div>
+        <figure class="thesis-figure">
+          <span class="chart-midpoint" aria-hidden="true"></span>
+          <svg class="assurance-chart" viewBox="44 49 526 405" role="img" aria-labelledby="gap-title gap-desc" data-chart-on-view>
+            <title id="gap-title">The assurance gap</title>
+            <desc id="gap-desc">An illustrative plot of capacity over time. Software production accelerates, while assurance capacity rises more slowly. A bracket marks the widening gap.</desc>
+            <defs>
+              <clipPath id="assurance-reveal">
+                <rect class="assurance-reveal" x="74" y="84" width="407" height="308"/>
+              </clipPath>
+              <rect id="assurance-marker" x="-2" y="-2" width="4" height="4"/>
+              <circle id="assurance-capacity-marker" r="2"/>
+            </defs>
+            <text class="assurance-caption" x="77" y="71">Fig. The assurance gap</text>
+            <path class="assurance-grid" d="M77 89H477M77 139H477M77 189H477M77 239H477M77 289H477M77 339H477M127 89V389M177 89V389M227 89V389M277 89V389M327 89V389M377 89V389M427 89V389M477 89V389"/>
+            <path class="assurance-axis" d="M77 88V389H478"/>
+            <path class="assurance-axis-arrows" d="M77 84l-3 5h6ZM482 389l-5-3v6Z"/>
+            <g class="assurance-traces" clip-path="url(#assurance-reveal)">
+              <path class="assurance-curve assurance-capacity" d="M77 389 477 317.5"/>
+              <path class="assurance-curve assurance-production" d="M77 389
+                C93.7 386 110.3 383.1 127 379.6
+                S160.3 372.4 177 368.2
+                S210.3 359.7 227 354.1
+                S260.3 342.5 277 334.6
+                S310.3 318.4 327 306.6
+                S360.3 282.1 377 264.1
+                S410.3 227.9 427 198.7
+                S460.3 134.7 477 89"/>
+              <g class="assurance-capacity-marks">
+                <use href="#assurance-capacity-marker" x="227" y="362.1875"/>
+                <use href="#assurance-capacity-marker" x="277" y="353.25"/>
+                <use href="#assurance-capacity-marker" x="327" y="344.3125"/>
+                <use href="#assurance-capacity-marker" x="377" y="335.375"/>
+                <use href="#assurance-capacity-marker" x="427" y="326.4375"/>
+                <use href="#assurance-capacity-marker" x="477" y="317.5"/>
+              </g>
+              <g class="assurance-production-marks">
+                <use href="#assurance-marker" x="177" y="368.2"/>
+                <use href="#assurance-marker" x="227" y="354.1"/>
+                <use href="#assurance-marker" x="277" y="334.6"/>
+                <use href="#assurance-marker" x="327" y="306.6"/>
+                <use href="#assurance-marker" x="377" y="264.1"/>
+                <use href="#assurance-marker" x="427" y="198.7"/>
+                <use href="#assurance-marker" x="477" y="89"/>
+              </g>
+            </g>
+            <path class="assurance-dimension" d="M512 89V317.5"/>
+            <g class="assurance-gap-details">
+              <path class="assurance-projection" d="M486 89H512M486 317.5H512"/>
+              <text class="assurance-gap-label" x="528" y="203.25" dominant-baseline="central">Gap</text>
+            </g>
+            <g class="assurance-axis-labels" text-anchor="end">
+              <text transform="translate(64 89) rotate(-90)">Capacity</text>
+              <text x="477" y="413">Time</text>
+            </g>
+            <g class="assurance-legend">
+              <use class="assurance-production-marks" href="#assurance-marker" x="79.5" y="421"/>
+              <text x="89" y="421" dominant-baseline="central">Software production</text>
+              <use class="assurance-capacity-marks" href="#assurance-capacity-marker" x="79.5" y="439"/>
+              <text x="89" y="439" dominant-baseline="central">Assurance capacity</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="investors inset full-rule" aria-labelledby="investor-title">
+      <h2 id="investor-title">Backed by</h2>
+      <ul aria-label="Investors">
+        <li><a href="https://www.airtree.vc/"><img class="airtree" src="assets/investors/Airtree.png" width="187" height="50" alt="AirTree" loading="lazy"></a></li>
+        <li><a href="https://www.tinalleyventures.com/"><img class="tav" src="assets/investors/TAV.png" width="147" height="42" alt="Tin Alley Ventures" loading="lazy"></a></li>
+        <li><a href="https://www.nextgenventures.com.au/"><img class="nextgen" src="assets/investors/NextGen.png" width="156" height="25" alt="NextGen" loading="lazy"></a></li>
+        <li><a href="https://www.timdavis.com/"><img class="modular" src="assets/investors/Vector.png" width="109" height="40" alt="Tim Davis / Modular" loading="lazy"></a></li>
+        <li><a href="https://www.laferlaventures.com/"><img class="lfv" src="assets/investors/image%202.png" width="107" height="25" alt="LFV" loading="lazy"></a></li>
+      </ul>
+    </section>
+
+    <section id="careers" class="careers" aria-labelledby="careers-title">
+      <div class="editorial-copy closing-copy inset">
+        <h2 id="careers-title">Work with Kronus</h2>
+        <div class="cta-actions">
+          <a class="cta-button" href="mailto:info@kronus.io" data-contact aria-haspopup="dialog" aria-controls="contact-dialog" aria-labelledby="customer-action" aria-describedby="customer-note">
+            <span class="cta-content">
+              <span class="cta-label" id="customer-action">Discuss your system</span>
+              <span class="cta-note" id="customer-note">Talk to the team and see how Kronus can work for you.</span>
+              <span class="cta-arrow" aria-hidden="true"></span>
+            </span>
+            <span class="cta-content cta-wipe" aria-hidden="true">
+              <span class="cta-label">Discuss your system</span>
+              <span class="cta-note">Talk to the team and see how Kronus can work for you.</span>
+              <span class="cta-arrow"></span>
+            </span>
+          </a>
+          <a class="cta-button" href="careers/" aria-labelledby="hiring-action" aria-describedby="hiring-note">
+            <span class="cta-content">
+              <span class="cta-label" id="hiring-action">View open roles</span>
+              <span class="cta-note" id="hiring-note">Join us as we tackle the most difficult problems for the most important software.</span>
+              <span class="cta-arrow" aria-hidden="true"></span>
+            </span>
+            <span class="cta-content cta-wipe" aria-hidden="true">
+              <span class="cta-label">View open roles</span>
+              <span class="cta-note">Join us as we tackle the most difficult problems for the most important software.</span>
+              <span class="cta-arrow"></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-frame">
+      <a class="footer-brand" href="#top" aria-label="Kronus home">
+        <img src="assets/kronus-wordmark.png" width="1668" height="222" alt="">
+      </a>
+      <nav class="social-profiles" aria-label="Kronus social profiles">
+        <a href="https://x.com/kronuscorp" aria-label="Kronus on X"><img src="assets/icons/x.svg" alt=""></a>
+        <a href="https://www.linkedin.com/company/kronus-corp" aria-label="Kronus on LinkedIn"><img src="assets/icons/linkedin.svg" alt=""></a>
+      </nav>
+      <p class="copyright">© 2026 Kronus Corp. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <aside class="hiring-banner" aria-label="Hiring announcement">
+    <p>Kronus is hiring!</p>
+    <a href="careers/"><span>Browse open roles now</span> <span aria-hidden="true">→</span></a>
+  </aside>
+
+  <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-title">
+    <div class="contact-heading">
+      <h2 id="contact-title" tabindex="-1" autofocus>Contact Kronus</h2>
+      <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close contact form">Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <form class="contact-form" action="mailto:info@kronus.io" method="post" enctype="text/plain">
+      <label class="contact-field">
+        Name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label class="contact-field">
+        Work email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label class="contact-field contact-wide">
+        <span>Organisation <span class="contact-optional">(optional)</span></span>
+        <input type="text" name="organisation" autocomplete="organization">
+      </label>
+      <label class="contact-field contact-wide">
+        How can we help?
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <div class="contact-actions contact-wide">
+        <button class="contact-submit" type="submit">Open email draft <span aria-hidden="true">→</span></button>
+        <a href="mailto:info@kronus.io">info@kronus.io</a>
+      </div>
+    </form>
+  </dialog>
+</body>
 </html>

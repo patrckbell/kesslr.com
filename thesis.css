@@ -1,0 +1,99 @@
+.essay-header { padding-block: clamp(3.4rem, 7.5vw, 7.25rem) clamp(2.75rem, 5.5vw, 5.75rem); }
+.essay-header h1 { font: 400 clamp(3rem, 5.65vw, 6rem)/1.04 var(--display); letter-spacing: -.032em; }
+.essay-header h1 span { display: block; width: max-content; max-width: 100%; }
+.essay-header p {
+  margin-block-start: clamp(1.2rem, 2.5vw, 2rem);
+  max-width: 84ch;
+  color: var(--secondary);
+  font-size: clamp(1rem, 1.27vw, 1.19rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.essay-layout {
+  --essay-end-padding: clamp(3.5rem, 8vw, 7rem);
+  display: grid;
+  grid-template-columns: minmax(0, 64rem) max-content;
+  grid-template-areas: "body contents";
+  gap: clamp(2rem, 3.75vw, 4.25rem);
+  padding-block: clamp(2.5rem, 6vw, 5.75rem) var(--essay-end-padding);
+}
+.essay-body { grid-area: body; min-width: 0; }
+.essay-body section + section {
+  margin-block-start: clamp(2.6rem, 5vw, 4.5rem);
+  padding-block-start: clamp(1.6rem, 3vw, 2.65rem);
+  border-block-start: 1px solid var(--rule);
+}
+.essay-body h2 { font: 400 clamp(1.9rem, 3vw, 3rem)/1.13 var(--display); letter-spacing: -.025em; }
+.essay-body p {
+  max-width: 80ch;
+  margin-block-start: 1.15em;
+  font: 300 clamp(1rem, 1.33vw, 1.1875rem)/1.66 var(--body);
+  text-wrap: pretty;
+}
+
+.essay-contents-rail { grid-area: contents; }
+.essay-contents {
+  --contents-inset: 1.1rem;
+  padding-inline-start: var(--contents-inset);
+  border-inline-start: 1px solid var(--rule);
+  font: 400 1rem/1.5 var(--mono);
+}
+.essay-contents ul { list-style: none; margin: .65rem 0 0; padding: 0; }
+.essay-contents a { position: relative; display: block; padding-block: .32rem; color: var(--secondary); }
+.essay-contents a:is(:hover, :focus-visible) { color: var(--signal); text-decoration: underline; text-underline-offset: .22em; }
+.essay-contents a[aria-current="location"] { color: var(--ink); }
+@media (width > 58rem) {
+  .essay-contents-rail {
+    margin-block-start: var(--contents-start-shift, 0px);
+    margin-block-end: calc(var(--contents-bottom-gap, var(--essay-end-padding)) - var(--essay-end-padding));
+  }
+  .essay-contents { position: sticky; top: var(--contents-top, calc(var(--header-height) + 2rem)); }
+  .essay-contents a[aria-current="location"]::before {
+    content: "";
+    position: absolute;
+    inset-block: .3rem;
+    inset-inline-start: calc(-1 * var(--contents-inset) - 1px);
+    border-inline-start: 1px solid currentColor;
+  }
+}
+
+.essay-body figure { margin-block-start: clamp(1.55rem, 3.2vw, 2.65rem); }
+.essay-chart { max-width: 39rem; }
+.intent-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+}
+.intent-flow li { position: relative; padding: clamp(.85rem, 1.6vw, 1.35rem); }
+.intent-flow li + li { border-inline-start: 1px solid var(--rule); }
+.intent-flow li + li::before {
+  content: "→";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  transform: translate(-50%, -50%);
+  padding: .25em;
+  background: var(--paper);
+  color: var(--signal);
+  font: 400 .85rem/1 var(--mono);
+}
+.intent-flow strong { display: block; font: 400 clamp(.72rem, 1vw, .85rem)/1.4 var(--mono); }
+.intent-flow span { display: block; margin-block-start: .5rem; color: var(--secondary); font-size: .925rem; line-height: 1.4; }
+.intent-figure figcaption { margin-block-start: .75rem; color: var(--secondary); font-size: .875rem; }
+
+@media (max-width: 58rem) {
+  .essay-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "contents" "body"; gap: 2rem; }
+  .essay-contents { padding-inline-start: 0; padding-block-end: 1.1rem; border-inline-start: 0; border-block-end: 1px solid var(--rule); }
+  .essay-contents ul { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+}
+@media (max-width: 40rem) {
+  .intent-flow { grid-template-columns: minmax(0, 1fr); }
+  .intent-flow li { display: grid; grid-template-columns: minmax(7rem, .75fr) minmax(0, 1fr); align-items: center; gap: .7rem; }
+  .intent-flow li + li { border-inline-start: 0; border-block-start: 1px solid var(--rule); }
+  .intent-flow li + li::before { content: "↓"; inset-block-start: 0; inset-inline-start: 1rem; transform: translateY(-50%); }
+  .intent-flow span { margin-block-start: 0; }
+}

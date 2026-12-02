@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-AU" class="thesis-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Kronus thesis on engineering intent, software assurance and autonomous engineering.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/kronus-favicon.png" type="image/png" sizes="64x64">
+  <link rel="preload" href="../assets/fonts/season-mix-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../thesis.css">
+  <script src="../home.js" defer></script>
+  <script src="../motion.js" defer></script>
+  <script src="../reticle.js" defer></script>
+  <script src="../thesis.js" defer></script>
+  <title>Engineering from intent | Kronus</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand brand-mark" href="../" aria-label="Kronus home">
+        <img src="../assets/kronus-icon.svg" width="1094" height="744" alt="">
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-technology" href="../#technology">/technology</a>
+        <a href="./" aria-current="page">/about</a>
+        <a href="../careers/">/careers</a>
+        <a class="nav-contact" href="mailto:info@kronus.io" data-contact aria-haspopup="dialog" aria-controls="contact-dialog">
+          <span class="nav-contact-label">/contact<span class="nav-contact-arrow" aria-hidden="true"> →</span></span>
+          <span class="nav-contact-label nav-contact-wipe" aria-hidden="true">/contact<span class="nav-contact-arrow"> →</span></span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="frame">
+    <article aria-labelledby="essay-title">
+      <header class="essay-header inset full-rule">
+        <h1 id="essay-title" data-pixel-reveal><span>Engineering from intent</span></h1>
+        <p>AI is making software cheaper to produce. For systems that can’t afford to fail, the harder question is how we know it will behave as intended.</p>
+      </header>
+
+      <div class="essay-layout inset">
+        <div class="essay-contents-rail">
+          <nav class="essay-contents" aria-labelledby="essay-contents-title">
+            <p id="essay-contents-title">On this page</p>
+            <ul>
+              <li><a href="#assurance-gap" aria-current="location">The assurance gap</a></li>
+              <li><a href="#engineering-intent">Engineering intent</a></li>
+              <li><a href="#teleological-engineering">Teleological Engineering</a></li>
+              <li><a href="#engineering-agents">Engineering agents</a></li>
+              <li><a href="#execution">Execution</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="essay-body">
+          <section id="assurance-gap" aria-labelledby="assurance-heading">
+            <h2 id="assurance-heading">The assurance gap</h2>
+            <p>A machine’s capabilities were once largely determined by its physical construction. Today, software governs everything from a car’s braking and steering to how aircraft, factories and medical devices operate. Better machines increasingly depend on better software.</p>
+            <p>AI lets us produce more code and explore more implementations. Our ability to establish that software behaves as intended hasn’t kept pace. Writing code gives engineers first-hand knowledge of how it works. Delegating that work can leave teams with more code to understand and less of that first-hand knowledge. When failure has physical or human consequences, the need to establish correctness remains.</p>
+            <figure class="thesis-figure essay-chart">
+              <span class="chart-midpoint" aria-hidden="true"></span>
+              <svg class="assurance-chart" viewBox="44 49 526 405" role="img" aria-labelledby="gap-title gap-desc" data-chart-on-view>
+                <title id="gap-title">The assurance gap</title>
+                <desc id="gap-desc">An illustrative plot of capacity over time. Software production accelerates, while assurance capacity rises more slowly. A bracket marks the widening gap.</desc>
+                <defs>
+                  <clipPath id="assurance-reveal">
+                    <rect class="assurance-reveal" x="74" y="84" width="407" height="308"/>
+                  </clipPath>
+                  <rect id="assurance-marker" x="-2" y="-2" width="4" height="4"/>
+                  <circle id="assurance-capacity-marker" r="2"/>
+                </defs>
+                <text class="assurance-caption" x="77" y="71">Fig. The assurance gap</text>
+                <path class="assurance-grid" d="M77 89H477M77 139H477M77 189H477M77 239H477M77 289H477M77 339H477M127 89V389M177 89V389M227 89V389M277 89V389M327 89V389M377 89V389M427 89V389M477 89V389"/>
+                <path class="assurance-axis" d="M77 88V389H478"/>
+                <path class="assurance-axis-arrows" d="M77 84l-3 5h6ZM482 389l-5-3v6Z"/>
+                <g class="assurance-traces" clip-path="url(#assurance-reveal)">
+                  <path class="assurance-curve assurance-capacity" d="M77 389 477 317.5"/>
+                  <path class="assurance-curve assurance-production" d="M77 389
+                    C93.7 386 110.3 383.1 127 379.6
+                    S160.3 372.4 177 368.2
+                    S210.3 359.7 227 354.1
+                    S260.3 342.5 277 334.6
+                    S310.3 318.4 327 306.6
+                    S360.3 282.1 377 264.1
+                    S410.3 227.9 427 198.7
+                    S460.3 134.7 477 89"/>
+                  <g class="assurance-capacity-marks">
+                    <use href="#assurance-capacity-marker" x="227" y="362.1875"/>
+                    <use href="#assurance-capacity-marker" x="277" y="353.25"/>
+                    <use href="#assurance-capacity-marker" x="327" y="344.3125"/>
+                    <use href="#assurance-capacity-marker" x="377" y="335.375"/>
+                    <use href="#assurance-capacity-marker" x="427" y="326.4375"/>
+                    <use href="#assurance-capacity-marker" x="477" y="317.5"/>
+                  </g>
+                  <g class="assurance-production-marks">
+                    <use href="#assurance-marker" x="177" y="368.2"/>
+                    <use href="#assurance-marker" x="227" y="354.1"/>
+                    <use href="#assurance-marker" x="277" y="334.6"/>
+                    <use href="#assurance-marker" x="327" y="306.6"/>
+                    <use href="#assurance-marker" x="377" y="264.1"/>
+                    <use href="#assurance-marker" x="427" y="198.7"/>
+                    <use href="#assurance-marker" x="477" y="89"/>
+                  </g>
+                </g>
+                <path class="assurance-dimension" d="M512 89V317.5"/>
+                <g class="assurance-gap-details">
+                  <path class="assurance-projection" d="M486 89H512M486 317.5H512"/>
+                  <text class="assurance-gap-label" x="528" y="203.25" dominant-baseline="central">Gap</text>
+                </g>
+                <g class="assurance-axis-labels" text-anchor="end">
+                  <text transform="translate(64 89) rotate(-90)">Capacity</text>
+                  <text x="477" y="413">Time</text>
+                </g>
+                <g class="assurance-legend">
+                  <use class="assurance-production-marks" href="#assurance-marker" x="79.5" y="421"/>
+                  <text x="89" y="421" dominant-baseline="central">Software production</text>
+                  <use class="assurance-capacity-marks" href="#assurance-capacity-marker" x="79.5" y="439"/>
+                  <text x="89" y="439" dominant-baseline="central">Assurance capacity</text>
+                </g>
+              </svg>
+            </figure>
+          </section>
+
+          <section id="engineering-intent" aria-labelledby="intent-heading">
+            <h2 id="intent-heading">Intent lives beyond the code</h2>
+            <p>Consider the software for a single actuator. An interface document defines its messages, a control model describes its dynamics, and specifications record its electrical and mechanical limits. Its role in the larger machine determines how it needs to behave. These pieces of intent exist before the software does. The links between them often live in engineers’ heads.</p>
+            <p>Tests, simulation, static analysis, proofs and physical validation can each establish something about the system. Choosing the right methods requires knowing what must be true and what evidence will be sufficient. A system can meet every documented requirement and still miss the purpose those requirements were meant to serve.</p>
+          </section>
+
+          <section id="teleological-engineering" aria-labelledby="teleology-heading">
+            <h2 id="teleology-heading">Teleological Engineering</h2>
+            <p>An ontology describes what exists and how those things relate so we can act on them. A teleology starts with what must exist and identifies the conditions that have to be true to get there.</p>
+            <p>We call our approach Teleological Engineering. At its centre is the Teleology, a computational representation of intent that links a system’s purpose to its requirements, constraints, architecture, implementation and assurance evidence. Engineers can trace a requirement back to the purpose it serves and see which parts of the system, and which evidence, a change affects.</p>
+
+            <figure class="intent-figure" aria-labelledby="intent-caption">
+              <ol class="intent-flow" role="list">
+                <li><strong>Intent</strong><span>What the system must achieve</span></li>
+                <li><strong>Obligations</strong><span>What must be true for it to work</span></li>
+                <li><strong>Implementation</strong><span>What is built to meet those obligations</span></li>
+                <li><strong>Evidence</strong><span>What tests, proofs and measurements establish</span></li>
+              </ol>
+              <figcaption id="intent-caption">The Teleology connects system intent to the evidence that it has been met.</figcaption>
+            </figure>
+          </section>
+
+          <section id="engineering-agents" aria-labelledby="agents-heading">
+            <h2 id="agents-heading">A foundation for engineering agents</h2>
+            <p>An engineering agent needs a bounded problem, the context to solve it, and a way to evaluate its work. With a shared Teleology, agents can work on different parts of a system while recording decisions, outstanding obligations and verification evidence in the same model. Independent checks can evaluate a proposed implementation and guide the next iteration.</p>
+            <p>How much engineering we can delegate depends on how reliably we can establish that the work is correct.</p>
+          </section>
+
+          <section id="execution" aria-labelledby="execution-heading">
+            <h2 id="execution-heading">From intent to execution</h2>
+            <p>A computation can produce the right answer and still fail if it arrives too late. Timing, hardware, interactions between components and the operating environment are part of the behaviour we need to verify. Connecting development, verification and execution ties the evidence to the conditions in which the software must run.</p>
+            <p>We’re starting with engineers who build aircraft, spacecraft, vehicles, medical devices and infrastructure. These fields already treat assurance as fundamental. As AI takes on more software development, the need for explicit intent and independent evidence will extend well beyond embedded systems.</p>
+            <p>Kronus exists to build that foundation for systems that can’t afford to fail.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-frame">
+      <a class="footer-brand" href="../" aria-label="Kronus home">
+        <img src="../assets/kronus-wordmark.png" width="1668" height="222" alt="">
+      </a>
+      <nav class="social-profiles" aria-label="Kronus social profiles">
+        <a href="https://x.com/kronuscorp" aria-label="Kronus on X"><img src="../assets/icons/x.svg" alt=""></a>
+        <a href="https://www.linkedin.com/company/kronus-corp" aria-label="Kronus on LinkedIn"><img src="../assets/icons/linkedin.svg" alt=""></a>
+      </nav>
+      <p class="copyright">© 2026 Kronus Corp. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-title">
+    <div class="contact-heading">
+      <h2 id="contact-title" tabindex="-1" autofocus>Contact Kronus</h2>
+      <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close contact form">Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <form class="contact-form" action="mailto:info@kronus.io" method="post" enctype="text/plain">
+      <label class="contact-field">
+        Name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label class="contact-field">
+        Work email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label class="contact-field contact-wide">
+        <span>Organisation <span class="contact-optional">(optional)</span></span>
+        <input type="text" name="organisation" autocomplete="organization">
+      </label>
+      <label class="contact-field contact-wide">
+        How can we help?
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <div class="contact-actions contact-wide">
+        <button class="contact-submit" type="submit">Open email draft <span aria-hidden="true">→</span></button>
+        <a href="mailto:info@kronus.io">info@kronus.io</a>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

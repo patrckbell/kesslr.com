@@ -1,4 +1,4 @@
-name: Deploy Vite site to GitHub Pages
+name: Deploy Kronus site to GitHub Pages
 
 on:
   push:
@@ -22,20 +22,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Vite site
-        run: npm run build
-
-      - name: Copy custom-domain configuration
-        run: cp CNAME dist/client/CNAME
+      - name: Prepare static site
+        run: |
+          mkdir _site
+          cp -R assets careers thesis _site/
+          cp ./*.html ./*.css ./*.js CNAME _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -43,7 +34,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: _site
 
   deploy:
     needs: build
